@@ -1,0 +1,28 @@
+Please provide a comprehensive summary of the following chapter in about 500 words.
+Focus on the main ideas, key arguments, and important details.
+
+Chapter Title: {title}
+
+Chapter Content:
+{content}
+
+Please provide your response in the following format:
+
+## Main Topic/Theme
+[Describe the central theme of this chapter]
+
+## Key Points
+- [Point 1]
+- [Point 2]
+- [Point 3]
+- [Point 4]
+- [Point 5]
+
+## Summary
+[Provide a detailed 2-3 paragraph summary of the chapter]
+
+## Important Concepts
+[List and briefly explain any important concepts, terms, or ideas introduced in this chapter]
+
+## Connection to Overall Book
+[If apparent, explain how this chapter connects to the book's main themes]

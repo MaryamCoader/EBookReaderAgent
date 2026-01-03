@@ -1,0 +1,27 @@
+Analyze the following book content and extract the top {num} key takeaways.
+
+Each takeaway should be:
+- Actionable and practical
+- Clear and concise (1-2 sentences each)
+- Valuable and applicable for the reader
+- Based directly on the content provided
+
+Book Content:
+{content}
+
+Please provide exactly {num} key takeaways in this format:
+
+## Key Takeaways
+
+1. **[Takeaway Title]**
+   [1-2 sentence explanation of the takeaway and how to apply it]
+
+2. **[Takeaway Title]**
+   [1-2 sentence explanation of the takeaway and how to apply it]
+
+[Continue for all {num} takeaways...]
+
+---
+
+**Summary Statement:**
+[One paragraph summarizing the overall message and value of these takeaways]

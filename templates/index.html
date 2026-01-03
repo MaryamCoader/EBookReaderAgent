@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBookReaderAgent - AI-Powered eBook Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📚 EBookReaderAgent</h1>
+            <p class="subtitle">AI-Powered eBook Analyzer | Day 98 of #100DaysOfAI-Agents</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Upload Section -->
+                <section class="upload-section">
+                    <h2>📤 Upload Book</h2>
+
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept=".pdf,.epub" hidden>
+                        <div class="upload-content">
+                            <span class="upload-icon">📁</span>
+                            <p>Drag & drop a PDF or ePub file</p>
+                            <p class="upload-hint">or click to browse</p>
+                        </div>
+                    </div>
+
+                    <div class="url-input">
+                        <p>Or enter URL:</p>
+                        <input type="text" id="urlInput" placeholder="https://example.com/book.pdf">
+                        <button id="loadUrlBtn" class="btn btn-secondary">Load from URL</button>
+                    </div>
+                </section>
+
+                <!-- Book Info Section (hidden by default) -->
+                <section class="book-info-section" id="bookInfoSection" style="display: none;">
+                    <h2>📖 Book Info</h2>
+                    <div id="bookInfo">
+                        <p><strong>Title:</strong> <span id="bookTitle">-</span></p>
+                        <p><strong>Author:</strong> <span id="bookAuthor">-</span></p>
+                        <p><strong>Type:</strong> <span id="bookType">-</span></p>
+                        <p><strong>Pages:</strong> <span id="bookPages">-</span></p>
+                        <p><strong>Words:</strong> <span id="bookWords">-</span></p>
+                        <p><strong>Chapters:</strong> <span id="bookChapters">-</span></p>
+                        <p><strong>Reading Time:</strong> <span id="bookReadingTime">-</span></p>
+                    </div>
+                </section>
+
+                <!-- Settings -->
+                <section class="settings-section">
+                    <h2>⚙️ Settings</h2>
+                    <label for="llmProvider">LLM Provider:</label>
+                    <select id="llmProvider">
+                        <option value="gemini">Gemini</option>
+                        <option value="openai">OpenAI</option>
+                    </select>
+                </section>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Welcome Screen -->
+                <section class="welcome-screen" id="welcomeScreen">
+                    <h2>Welcome to EBookReaderAgent! 👋</h2>
+                    <p>Upload a PDF or ePub file to get started with AI-powered book analysis.</p>
+
+                    <div class="features">
+                        <div class="feature">
+                            <span class="feature-icon">📄</span>
+                            <h3>PDF & ePub Support</h3>
+                            <p>Parse and analyze both formats</p>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">🤖</span>
+                            <h3>AI Summaries</h3>
+                            <p>Get chapter-wise summaries</p>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">💡</span>
+                            <h3>Key Takeaways</h3>
+                            <p>Extract actionable insights</p>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">❓</span>
+                            <h3>Q&A System</h3>
+                            <p>Ask questions about the content</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Analysis Panel (hidden by default) -->
+                <section class="analysis-panel" id="analysisPanel" style="display: none;">
+                    <!-- Tabs -->
+                    <div class="tabs">
+                        <button class="tab active" data-tab="chapters">📑 Chapters</button>
+                        <button class="tab" data-tab="takeaways">💡 Takeaways</button>
+                        <button class="tab" data-tab="quotes">💬 Quotes</button>
+                        <button class="tab" data-tab="qa">❓ Q&A</button>
+                        <button class="tab" data-tab="analysis">📊 Analysis</button>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content">
+                        <!-- Chapters Tab -->
+                        <div class="tab-pane active" id="chapters">
+                            <h3>Chapter Summaries</h3>
+                            <div class="chapter-controls">
+                                <select id="chapterSelect">
+                                    <option value="">Select a chapter...</option>
+                                </select>
+                                <button id="summarizeChapterBtn" class="btn btn-primary">Summarize Chapter</button>
+                                <button id="summarizeAllBtn" class="btn btn-secondary">Summarize All</button>
+                            </div>
+                            <div class="chapter-list" id="chapterList"></div>
+                        </div>
+
+                        <!-- Takeaways Tab -->
+                        <div class="tab-pane" id="takeaways">
+                            <h3>Key Takeaways</h3>
+                            <div class="takeaway-controls">
+                                <label>Number of takeaways:</label>
+                                <input type="number" id="numTakeaways" value="10" min="5" max="20">
+                                <button id="getTakeawaysBtn" class="btn btn-primary">Extract Takeaways</button>
+                            </div>
+                        </div>
+
+                        <!-- Quotes Tab -->
+                        <div class="tab-pane" id="quotes">
+                            <h3>Important Quotes</h3>
+                            <div class="quote-controls">
+                                <label>Number of quotes:</label>
+                                <input type="number" id="numQuotes" value="10" min="5" max="20">
+                                <button id="getQuotesBtn" class="btn btn-primary">Extract Quotes</button>
+                            </div>
+                        </div>
+
+                        <!-- Q&A Tab -->
+                        <div class="tab-pane" id="qa">
+                            <h3>Ask a Question</h3>
+                            <div class="qa-controls">
+                                <textarea id="questionInput" placeholder="What is the main theme of this book?"></textarea>
+                                <div class="qa-options">
+                                    <label>
+                                        <input type="checkbox" id="focusChapter"> Focus on specific chapter
+                                    </label>
+                                    <select id="questionChapterSelect" disabled>
+                                        <option value="">All chapters</option>
+                                    </select>
+                                </div>
+                                <button id="askQuestionBtn" class="btn btn-primary">Get Answer</button>
+                            </div>
+                        </div>
+
+                        <!-- Full Analysis Tab -->
+                        <div class="tab-pane" id="analysis">
+                            <h3>Full Book Analysis</h3>
+                            <div class="analysis-controls">
+                                <div class="analysis-options">
+                                    <label><input type="checkbox" id="includeSummaries"> Include chapter summaries</label>
+                                    <label><input type="checkbox" id="includeTakeaways" checked> Include key takeaways</label>
+                                    <label><input type="checkbox" id="includeQuotes" checked> Include quotes</label>
+                                </div>
+                                <button id="analyzeBtn" class="btn btn-primary btn-large">🚀 Analyze Book</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Area -->
+                    <div class="results-area" id="resultsArea" style="display: none;">
+                        <div class="results-header">
+                            <h3>📋 Results</h3>
+                            <button id="clearResultsBtn" class="btn btn-small">Clear</button>
+                        </div>
+                        <div class="results-content" id="resultsContent"></div>
+                        <button id="downloadResultsBtn" class="btn btn-secondary">📥 Download Results</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p id="loadingText">Processing...</p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

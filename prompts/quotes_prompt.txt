@@ -1,0 +1,42 @@
+Extract the {num} most important, memorable, or impactful quotes from the following text.
+
+Text:
+{content}
+
+---
+
+Please provide exactly {num} quotes following this format:
+
+## Important Quotes
+
+### Quote 1
+> "[Exact quote from the text]"
+
+**Why it's significant:** [Brief 1-2 sentence explanation of why this quote is meaningful or important]
+
+**Theme:** [One word or short phrase identifying the theme this quote relates to]
+
+---
+
+### Quote 2
+> "[Exact quote from the text]"
+
+**Why it's significant:** [Brief explanation]
+
+**Theme:** [Theme]
+
+---
+
+[Continue for all {num} quotes...]
+
+---
+
+## Selection Criteria
+Focus on quotes that:
+- Capture key ideas or central themes
+- Are memorable, thought-provoking, or well-written
+- Provide actionable wisdom or insights
+- Represent the author's main arguments or unique perspective
+- Could stand alone as meaningful statements
+
+**Note:** Only include quotes that are directly from the provided text. Do not paraphrase or create new quotes.
